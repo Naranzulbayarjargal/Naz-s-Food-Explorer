@@ -1,20 +1,19 @@
 import { useState, useMemo } from 'react'
 import { Restaurant, FilterState } from './types/restaurant'
 import restaurantsData from './data/restaurants.json'
-// Temporarily comment out components to test basic rendering
-// import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './components/ui/card'
-// import { Button } from './components/ui/button'
-// import { Badge } from './components/ui/badge'
-// import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './components/ui/select'
-// import { Toggle } from './components/ui/toggle'
-// import { Moon, Sun, Search, MapPin, Star, DollarSign } from 'lucide-react'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './components/ui/card'
+import { Button } from './components/ui/button'
+import { Badge } from './components/ui/badge'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './components/ui/select'
+import { Toggle } from './components/ui/toggle'
+import { Moon, Sun, Search, MapPin, Star, DollarSign } from 'lucide-react'
+import RestaurantCard from './components/RestaurantCard'
 
 function App() {
   const [filters, setFilters] = useState<FilterState>({
     cuisine: '',
     price: ''
   })
-  const [darkMode, setDarkMode] = useState(false)
 
   // Simple test to ensure React is rendering
   console.log('App component is rendering')
@@ -48,99 +47,115 @@ function App() {
     setFilters({ cuisine: '', price: '' })
   }
 
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode)
-    document.documentElement.classList.toggle('dark')
-  }
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 p-8">
-      <h1 className="text-4xl font-bold text-blue-600 mb-4">Naz's Food Explorer</h1>
-      <p className="text-lg text-gray-600 mb-8">Discover amazing restaurants across New York City</p>
-      
-      <div className="bg-gray-100 p-6 rounded-lg mb-8">
-        <h2 className="text-2xl font-semibold mb-4">Filters</h2>
-        <div className="flex gap-4 mb-4">
-          <select 
-            value={filters.cuisine} 
-            onChange={(e) => handleFilterChange('cuisine', e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-md"
-          >
-            <option value="">All Cuisines</option>
-            {uniqueCuisines.map(cuisine => (
-              <option key={cuisine} value={cuisine}>{cuisine}</option>
-            ))}
-          </select>
-          
-          <select 
-            value={filters.price} 
-            onChange={(e) => handleFilterChange('price', e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-md"
-          >
-            <option value="">All Prices</option>
-            {uniquePrices.map(price => (
-              <option key={price} value={price}>{price}</option>
-            ))}
-          </select>
-          
-          <button 
-            onClick={clearFilters}
-            className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
-          >
-            Clear Filters
-          </button>
-        </div>
-      </div>
-      
-      <div className="mb-4">
-        <h2 className="text-2xl font-semibold mb-2">
-          {filteredRestaurants.length} Restaurant{filteredRestaurants.length !== 1 ? 's' : ''} Found
-        </h2>
-        <p className="text-gray-600">
-          {filters.cuisine && `Filtered by ${filters.cuisine} cuisine`}
-          {filters.cuisine && filters.price && ' • '}
-          {filters.price && `$${filters.price.length} price range`}
-        </p>
-      </div>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredRestaurants.map(restaurant => (
-          <div key={restaurant.id} className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">{restaurant.name}</h3>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">{restaurant.cuisine}</span>
-              <span className="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">{restaurant.price}</span>
+    <div className="min-h-screen text-neutral-900">
+      {/* vibrant gradient wash */}
+      <div className="fixed inset-0 -z-10 bg-gradient-to-br from-blue-400 via-yellow-400 to-purple-400" />
+        <div className="max-w-6xl mx-auto px-4 py-8 relative z-10">
+        {/* Header */}
+        <header className="sticky top-0 z-40 backdrop-blur bg-white/70 dark:bg-neutral-900/70 border-b border-white/20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
+            <div className="h-20 flex items-center justify-between">
+              <h1 className="font-brand text-4xl sm:text-5xl font-semibold tracking-tight bg-gradient-to-r from-sky-600 via-indigo-500 to-purple-500 bg-clip-text text-transparent">
+                Naz's Food Explorer
+              </h1>
             </div>
-            <div className="text-sm text-gray-600 mb-2">
-              ⭐ {restaurant.rating} ({restaurant.reviews.toLocaleString()} reviews)
-            </div>
-            <div className="text-sm text-gray-600 mb-2">
-              📍 {restaurant.neighborhood}
-            </div>
-            <div className="flex flex-wrap gap-1">
-              {restaurant.vibe.map((vibe, index) => (
-                <span key={index} className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">
-                  {vibe.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().replace(/\b\w/g, l => l.toUpperCase())}
-                </span>
-              ))}
-            </div>
+            <p className="pb-3 -mt-1 text-base text-neutral-600 dark:text-neutral-300">
+              Discover My favorite Restaurants across New York City
+            </p>
           </div>
-        ))}
-      </div>
-      
-      {filteredRestaurants.length === 0 && (
-        <div className="text-center py-12">
-          <div className="text-6xl mb-4">🔍</div>
-          <h3 className="text-xl font-semibold text-gray-900 mb-2">No restaurants found</h3>
-          <p className="text-gray-600 mb-6">Try adjusting your filters to see more results.</p>
-          <button 
-            onClick={clearFilters}
-            className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
-          >
-            Clear Filters
-          </button>
+        </header>
+
+        {/* Filters */}
+        <Card className="mb-8">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Search className="h-5 w-5" />
+              Filters
+            </CardTitle>
+            <CardDescription>
+              Narrow down your search to find the perfect restaurant
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-wrap gap-4">
+              <div className="flex-1 min-w-[200px]">
+                <Select value={filters.cuisine} onValueChange={(value) => handleFilterChange('cuisine', value)}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="All Cuisines" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {uniqueCuisines.map(cuisine => (
+                      <SelectItem key={cuisine} value={cuisine}>{cuisine}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              
+              <div className="flex-1 min-w-[200px]">
+                <Select value={filters.price} onValueChange={(value) => handleFilterChange('price', value)}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="All Prices" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {uniquePrices.map(price => (
+                      <SelectItem key={price} value={price}>{price}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <Button variant="outline" onClick={clearFilters}>
+                Clear Filters
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Results Header */}
+        <div className="mb-6">
+          <h2 className="text-2xl font-semibold mb-2">
+            {filteredRestaurants.length} Restaurant{filteredRestaurants.length !== 1 ? 's' : ''} Found
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {filters.cuisine && (
+              <Badge variant="secondary" className="flex items-center gap-1">
+                <DollarSign className="h-3 w-3" />
+                {filters.cuisine}
+              </Badge>
+            )}
+            {filters.price && (
+              <Badge variant="secondary" className="flex items-center gap-1">
+                <DollarSign className="h-3 w-3" />
+                {filters.price}
+              </Badge>
+            )}
+          </div>
         </div>
-      )}
+
+        {/* Restaurant Grid */}
+        {filteredRestaurants.length > 0 ? (
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredRestaurants.map(restaurant => (
+              <RestaurantCard key={restaurant.id} r={restaurant} />
+            ))}
+          </ul>
+        ) : (
+          <Card className="text-center py-12">
+            <CardContent>
+              <div className="text-6xl mb-4">🔍</div>
+              <h3 className="text-xl font-semibold mb-2">No restaurants found</h3>
+              <p className="text-slate-600 mb-6">
+                Try adjusting your filters to see more results.
+              </p>
+              <Button onClick={clearFilters}>
+                Clear Filters
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+      </div>
     </div>
   )
 }

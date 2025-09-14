@@ -1,24 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-* {
-  border-color: #e5e7eb;
-}
-
-body {
-  background-color: white;
-  color: #111827;
-  font-family: 'Inter', system-ui, sans-serif;
-}
-
-.dark {
-  background-color: #111827;
-  color: #f9fafb;
-}
-
-.dark * {
-  border-color: #374151;
+/* (optional) your own helpers */
+@layer components {
+  .btn-primary { @apply rounded-full bg-blue-500 text-white px-4 py-2 hover:bg-blue-600; }
 }
