@@ -1,0 +1,122 @@
+[
+  {
+    "id": "forma-pasta-bedford",
+    "name": "Forma Pasta Factory",
+    "cuisine": "Italian",
+    "price": "$",
+    "rating": 4.5,
+    "reviews": 150,
+    "lat": 40.7170,
+    "lng": -73.9570,
+    "neighborhood": "Brooklyn - Bedford Ave",
+    "vibe": ["casual", "fresh pasta", "open kitchen"]
+  },
+  {
+    "id": "forma-pasta-greene",
+    "name": "Forma Pasta Factory",
+    "cuisine": "Italian",
+    "price": "$",
+    "rating": 4.5,
+    "reviews": 120,
+    "lat": 40.6889,
+    "lng": -73.9495,
+    "neighborhood": "Brooklyn - Greene Ave",
+    "vibe": ["casual", "fresh pasta", "open kitchen"]
+  },
+  {
+    "id": "picnic-garden-kbbq",
+    "name": "Picnic Garden KBBQ",
+    "cuisine": "KBBQ",
+    "price": "$$",
+    "rating": 4.3,
+    "reviews": 400,
+    "lat": 40.7601,
+    "lng": -73.8325,
+    "neighborhood": "Flushing",
+    "vibe": ["all you can eat", "group dining", "casual"]
+  },
+  {
+    "id": "akino-sushi-flushing",
+    "name": "Akino",
+    "cuisine": "Sushi",
+    "price": "$$",
+    "rating": 4.2,
+    "reviews": 220,
+    "lat": 40.7622,
+    "lng": -73.8670,
+    "neighborhood": "Flushing",
+    "vibe": ["all you can eat", "sashimi", "casual"]
+  },
+  {
+    "id": "akino-sushi-east-elmhurst",
+    "name": "Akino",
+    "cuisine": "Sushi",
+    "price": "$$",
+    "rating": 4.2,
+    "reviews": 180,
+    "lat": 40.7571,
+    "lng": -73.8845,
+    "neighborhood": "East Elmhurst",
+    "vibe": ["all you can eat", "sashimi", "casual"]
+  },
+  {
+    "id": "kitchen-79",
+    "name": "Kitchen 79",
+    "cuisine": "Thai",
+    "price": "$",
+    "rating": 4.4,
+    "reviews": 260,
+    "lat": 40.7477,
+    "lng": -73.8855,
+    "neighborhood": "Jackson Heights",
+    "vibe": ["thai food", "casual", "neighborhood gem"]
+  },
+  {
+    "id": "birria-landia",
+    "name": "Birria Landia",
+    "cuisine": "Mexican",
+    "price": "$",
+    "rating": 4.7,
+    "reviews": 500,
+    "lat": 40.7490,
+    "lng": -73.8848,
+    "neighborhood": "Jackson Heights",
+    "vibe": ["taco truck", "street food", "casual"]
+  },
+  {
+    "id": "barano",
+    "name": "Barano",
+    "cuisine": "Italian",
+    "price": "$$",
+    "rating": 4.6,
+    "reviews": 300,
+    "lat": 40.7100,
+    "lng": -73.9655,
+    "neighborhood": "Brooklyn",
+    "vibe": ["date night", "italian", "cozy"]
+  },
+  {
+    "id": "nan-xiang-soup-dumplings",
+    "name": "Nan Xiang Soup Dumplings",
+    "cuisine": "Chinese",
+    "price": "$",
+    "rating": 4.5,
+    "reviews": 450,
+    "lat": 40.7590,
+    "lng": -73.8300,
+    "neighborhood": "Flushing - Prince St",
+    "vibe": ["soup dumplings", "casual", "popular"]
+  },
+  {
+    "id": "mahsil",
+    "name": "Mahsil",
+    "cuisine": "Korean",
+    "price": "$",
+    "rating": 4.3,
+    "reviews": 200,
+    "lat": 40.7615,
+    "lng": -73.8305,
+    "neighborhood": "Flushing",
+    "vibe": ["korean", "casual", "local spot"]
+  }
+]
